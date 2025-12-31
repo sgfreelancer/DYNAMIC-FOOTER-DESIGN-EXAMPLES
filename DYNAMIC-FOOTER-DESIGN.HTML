@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dynamic Footer Design Examples</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+/* ===== COMMON STYLES ===== */
+footer{
+    padding:60px 10%;
+    color:#fff;
+}
+h3{margin-bottom:15px;}
+p, a{
+    font-size:14px;
+    color:#ddd;
+    text-decoration:none;
+}
+a:hover{color:#fff;}
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+.social-icons a{
+    display:inline-block;
+    width:40px;
+    height:40px;
+    background:#fff;
+    color:#000;
+    text-align:center;
+    line-height:40px;
+    border-radius:50%;
+    margin-right:10px;
+    transition:0.3s;
+}
+.social-icons a:hover{
+    transform:translateY(-5px);
+}
+
+/* ===== FOOTER 1 ===== */
+.footer-one{
+    background:linear-gradient(135deg,#111,#333);
+}
+.newsletter input{
+    width:100%;
+    padding:10px;
+    border:none;
+    margin-bottom:10px;
+}
+.newsletter button{
+    width:100%;
+    padding:10px;
+    background:#ff9800;
+    border:none;
+    cursor:pointer;
+}
+
+/* ===== FOOTER 2 ===== */
+.footer-two{
+    background:#000;
+    text-align:center;
+}
+.footer-two .social-icons a{
+    background:#ff5722;
+    color:#fff;
+}
+
+/* ===== FOOTER 3 ===== */
+.footer-three{
+    background:#1a1a2e;
+}
+.footer-three ul{
+    list-style:none;
+    padding:0;
+}
+.footer-three li{
+    margin-bottom:8px;
+}
+
+/* ===== BACK TO TOP ===== */
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:12px 15px;
+    background:#ff9800;
+    border:none;
+    cursor:pointer;
+    display:none;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<!-- FOOTER EXAMPLE 1 -->
+<footer class="footer-one">
+    <div class="footer-grid">
+        <div>
+            <h3>About Us</h3>
+            <p>We create stunning websites and digital experiences that drive results.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#">Home</a></p>
+            <p><a href="#">Services</a></p>
+            <p><a href="#">Contact</a></p>
+        </div>
+        <div>
+            <h3>Newsletter</h3>
+            <div class="newsletter">
+                <input type="email" placeholder="Your Email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <div>
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#">F</a>
+                <a href="#">I</a>
+                <a href="#">L</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER EXAMPLE 2 -->
+<footer class="footer-two">
+    <h3>Let’s Build Something Amazing</h3>
+    <p>Professional Web Design & Branding Solutions</p>
+    <div class="social-icons">
+        <a href="#">FB</a>
+        <a href="#">IG</a>
+        <a href="#">IN</a>
+    </div>
+    <p>© <span id="year1"></span> All Rights Reserved</p>
+</footer>
+
+<!-- FOOTER EXAMPLE 3 -->
+<footer class="footer-three">
+    <div class="footer-grid">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Services</h3>
+            <ul>
+                <li><a href="#">Web Design</a></li>
+                <li><a href="#">Logo Design</a></li>
+                <li><a href="#">SEO</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Email: info@yourwebsite.com</p>
+            <p>Phone: +65 9000 0000</p>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:30px;">
+        © <span id="year2"></span> Designed with ❤️
+    </p>
+</footer>
+
+<button id="topBtn">↑</button>
+
+<script>
+// AUTO YEAR
+document.getElementById("year1").textContent = new Date().getFullYear();
+document.getElementById("year2").textContent = new Date().getFullYear();
+
+// BACK TO TOP BUTTON
+const topBtn = document.getElementById("topBtn");
+window.onscroll = () => {
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+};
+topBtn.onclick = () => {
+    window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+
+</body>
+</html>
